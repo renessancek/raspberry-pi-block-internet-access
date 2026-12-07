@@ -108,19 +108,6 @@ Current rules:
 - **do not** flush the whole nft ruleset
 - **do not** set a `forward` drop policy (Docker needs FORWARD for bridge/DNAT)
 
-After upgrading lan-only once:
-
-```bash
-cd /path/to/raspberry-pi-block-internet-access
-git pull
-sudo ./install.sh
-# or: sudo gen-nftables-lan-only && sudo net-offline && sudo systemctl restart docker
-
-cd ~/Dokumente/Projekte/expense_app_web   # example
-docker compose up -d
-sudo net-status   # should show DOCKER nat chain: OK
-```
-
 Ensure `LAN_TCP_PORTS` includes published host ports (e.g. `8080`). Git/`docker pull` still need internet: use `sudo net-online` for those steps, then `sudo net-offline`.
 
 ## Changing config
